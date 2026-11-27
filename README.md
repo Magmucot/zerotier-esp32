@@ -22,12 +22,15 @@ The firmware features an integrated dual-interface HTTP server serving a lightwe
 
 ### Target Platform Specifications
 
-The project has been tested, validated, and verified operational on the **ESP32-S3 (QFN56)** system-on-chip with **8MB Octal PSRAM**:
+The project has been tested, validated, and verified operational on physical hardware:
+- **Verified Development Boards**: **ESP32-S3-DevKitC-1** / **YD-ESP32-S3** (and compatible dual USB-C DevKit boards with onboard **WCH CH343** USB-UART bridge, USB ID `1a86:55d3`, or native USB-JTAG).
+- **Verified Module**: **ESP32-S3-WROOM-1 / N16R8** (ESP32-S3 QFN56 SoC, revision v0.2+, 16 MB Quad SPI Flash, 8 MB Octal SPI PSRAM).
 
 | Parameter | Specification |
 |---|---|
-| **SoC** | Espressif ESP32-S3 (QFN56 package, dual-core Xtensa LX7 @ 240MHz) |
+| **SoC** | Espressif ESP32-S3 (QFN56 package, dual-core Xtensa LX7 @ 240MHz, chip revision v0.2+) |
 | **Module** | ESP32-S3-WROOM-1 / N16R8 |
+| **Verified Board** | ESP32-S3-DevKitC-1-N16R8 / YD-ESP32-S3 (WCH CH343 UART / native USB) |
 | **Embedded Flash** | 16 MB Quad SPI Flash (configured in `partitions.csv` and `sdkconfig.defaults`) |
 | **External RAM** | 8 MB Octal SPI PSRAM (80 MHz Octal mode: `CONFIG_SPIRAM_MODE_OCT=y`, `CONFIG_SPIRAM_SPEED_80M=y`) |
 | **Internal RAM** | 512 KB SRAM (~380 KB internal heap available at boot) |
@@ -323,7 +326,8 @@ To prevent accidental leaks of Wi-Fi passwords, private keys, and ZeroTier netwo
    ```
 3. Flash the binary to the ESP32-S3 over USB/serial and open the monitor:
    ```bash
-   idf.py -p /dev/ttyUSB0 flash monitor
+   # Use /dev/ttyACM0 (CH343 / USB CDC) or /dev/ttyUSB0 (CP210x / FTDI)
+   idf.py -p /dev/ttyACM0 flash monitor
    ```
 
 ---
