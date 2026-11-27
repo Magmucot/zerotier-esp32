@@ -1,10 +1,8 @@
-# New-ESP32-Lite Architecture and Runtime Semantics
+# ESP32-ZeroTier-Lite Architecture and Runtime Semantics
 
-## 0. Document Status and How to Use This Document
+## 0. Overview
 
-New-ESP32-Lite is the working name for the ESP32-focused ZeroTier client architecture used by this project.
-
-This document describes the intended architecture, runtime semantics, source-code organization, and current verified build-integration state for New-ESP32-Lite. It is meant to be used as an architecture document, onboarding document, and handover document for future ChatGPT, Codex, or Claude sessions.
+This document describes the architecture, runtime semantics, source-code organization, and verified build-integration state for ESP32-ZeroTier-Lite.
 
 Important distinction:
 

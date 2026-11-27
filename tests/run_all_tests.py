@@ -254,7 +254,7 @@ TEST_DEFINITIONS = [
         "type": "python",
         "script": WORKSPACE / "tests" / "tier4_realistic_scenarios" / "test_r6_tracking_and_static_checks.py",
         "expected_pass_unpatched": True,
-        "description": "Verifies Identity exception throws (P0-3), no memory override (P0-4), and ISSUES tracking"
+        "description": "Verifies Identity exception throws (P0-3), no memory override (P0-4), and repo hygiene"
     }
 ]
 

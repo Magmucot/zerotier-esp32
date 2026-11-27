@@ -1,24 +1,11 @@
 # Build output
 build/
-build-idf535/
-build-s3/
-
-# Local agent/session state
-.claude/
-.serena/
-
-# Local archive/scratch
-old/
-baseline/
+build-*/
 
 # Local NVS / provisioned identity material
 nvs/
 
-# Old local QEMU experiments
-qemu/
-qemu-wrapper/
-
-# macOS metadata
+# macOS / OS metadata
 .DS_Store
 ._*
 
@@ -34,17 +21,12 @@ ZeroTierOne/zerotier_dump.txt
 *.bak-*
 *.old
 components/zerotier_node/CMakeLists.txt.bak-*
-AGENTS.md
 
 # Python cache
 __pycache__/
 *.py[cod]
 *$py.class
 .pytest_cache/
-
-# Agent team directories
-.agents/
-ORIGINAL_REQUEST.md
 
 # ESP-IDF local sdkconfig files containing secrets
 sdkconfig
