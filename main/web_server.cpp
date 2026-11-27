@@ -177,7 +177,7 @@ static esp_err_t api_status_get_handler(httpd_req_t *req) {
 
     // 5. ZeroTier Status
     uint64_t node_id = zt_esp32_lite_node_id();
-    char node_id_str[16] = "";
+    char node_id_str[32] = "";
     if (node_id != 0) {
         snprintf(node_id_str, sizeof(node_id_str), "%010" PRIx64, node_id);
     }
@@ -245,9 +245,15 @@ static esp_err_t api_status_get_handler(httpd_req_t *req) {
     // Fallback: check ZeroTier NetLink netif if IP not in nwconf query
     if (strlen(zt_ip_str) == 0) {
         struct netif *zt_if = ZeroTier::ESP32NetLink::getInstance().zeroTierNetif();
+#ifdef netif_ip4_addr
+        if (zt_if != nullptr && ip4_addr_get_u32(netif_ip4_addr(zt_if)) != 0) {
+            inet_ntop(AF_INET, netif_ip4_addr(zt_if), zt_ip_str, sizeof(zt_ip_str));
+        }
+#else
         if (zt_if != nullptr && zt_if->ip_addr.addr != 0) {
             inet_ntop(AF_INET, &(zt_if->ip_addr), zt_ip_str, sizeof(zt_ip_str));
         }
+#endif
     }
 
     // 6. Active Partition

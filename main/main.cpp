@@ -140,14 +140,14 @@ extern "C" void app_main(void)
     ESP_LOGI(TAG, "Initializing Internal Temperature Sensor");
     telemetry_temp_sensor_init();
 
-    ESP_LOGI(TAG, "Initializing Asynchronous Ping Service (target: %s)", CONFIG_PING_TARGET_IP);
-    ping_service_init(CONFIG_PING_TARGET_IP);
-
     ESP_LOGI(TAG, "Initializing Wi-Fi Station");
     esp_err_t wifi_ret = wifi_init_sta();
     if (wifi_ret != ESP_OK) {
         ESP_LOGW(TAG, "Underlay Wi-Fi not connected yet, proceeding with startup");
     }
+
+    ESP_LOGI(TAG, "Initializing Asynchronous Ping Service (target: %s)", CONFIG_PING_TARGET_IP);
+    ping_service_init(CONFIG_PING_TARGET_IP);
 
     ESP_LOGI(TAG, "Starting Dual-Interface Web Server");
     web_server_start();
